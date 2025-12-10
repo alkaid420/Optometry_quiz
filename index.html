@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Optometry MCQ Quiz (60 Questions)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    :root {
+        --bg: #f4f7fb;
+        --card-bg: #ffffff;
+        --primary: #2b6cb0;
+        --correct: #38a169;
+        --incorrect: #e53e3e;
+        --text: #1a202c;
+        --muted: #4a5568;
+        --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+    }
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 16px;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    header h1 {
+        margin: 8px 0;
+        font-size: 1.6rem;
+        color: var(--primary);
+    }
+    header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+    }
+    .score-box {
+        margin: 12px auto 20px;
+        padding: 10px 14px;
+        background: #ebf4ff;
+        border-radius: 8px;
+        display: inline-block;
+        font-weight: 600;
+        color: var(--primary);
+    }
+    .question-card {
+        background: var(--card-bg);
+        border-radius: 10px;
+        padding: 14px 14px 12px;
+        margin-bottom: 14px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        border: 1px solid var(--border);
+    }
+    .question-header {
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--primary);
+        font-size: 0.95rem;
+    }
+    .question-text {
+        margin-bottom: 10px;
+        font-size: 0.96rem;
+        line-height: 1.4;
+    }
+    .question-image {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 6px 0 10px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+    }
+    .options {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+    .option-btn {
+        border: 1px solid var(--border);
+        background: #edf2f7;
+        color: var(--text);
+        padding: 8px 10px;
+        border-radius: 6px;
+        text-align: left;
+        font-size: 0.92rem;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .option-btn span.label {
+        font-weight: 700;
+        min-width: 20px;
+    }
+    .option-btn:hover {
+        background: #e2e8f0;
+        transform: translateY(-1px);
+    }
+    .option-btn.correct {
+        background: #c6f6d5;
+        border-color: var(--correct);
+        color: #22543d;
+    }
+    .option-btn.incorrect {
+        background: #fed7d7;
+        border-color: var(--incorrect);
+        color: #742a2a;
+    }
+    .option-btn.disabled {
+        cursor: default;
+        opacity: 0.8;
+    }
+    .feedback {
+        font-size: 0.9rem;
+        min-height: 1.1em;
+    }
+    .feedback.correct {
+        color: var(--correct);
+        font-weight: 600;
+    }
+    .feedback.incorrect {
+        color: var(--incorrect);
+        font-weight: 500;
+    }
+    @media (max-width: 600px) {
+        .question-card {
+            padding: 12px;
+        }
+        header h1 {
+            font-size: 1.3rem;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Optometry Multiple Choice Quiz</h1>
+        <p>60 clinical questions for optometry students. Tap an option to get instant feedback.</p>
+        <div class="score-box">
+            Score: <span id="score">0</span> / <span id="total">60</span>
+        </div>
+    </header>
+
+    <div id="quiz"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        id: 1,
+        text: "All of the following may be used in the initial treatment of herpes simplex epithelial keratitis except,",
+        options: [
+            "topical ganciclovir gel",
+            "oral acyclovir",
+            "topical prednisolone acetate gtts",
+            "topical acyclovir ung"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 2,
+        text: "Which of the following is wrong regarding conjunctival discharge?",
+        options: [
+            "Watery discharge occurs in chronic allergic conjunctivitis",
+            "Mucoid discharge is typical of acute allergic conjunctivitis and dry eye",
+            "Severe purulent discharge is typical of gonococcal infection",
+            "Mucopurulent discharge typically occurs in acute viral conjunctivitis"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 3,
+        text: "The most important agent in the reduction of corneal haze after surface ablation corneal refractive surgeries is a(an),",
+        options: [
+            "topical antibiotic",
+            "topical steroid",
+            "oral steroid",
+            "ocular lubricants"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 4,
+        text: "Which of the following is correct in the treatment of herpes zoster ophthalmicus?",
+        options: [
+            "Oral acyclovir should be applied within 72 hours after the appearance of lid lesions",
+            "A good rule of thumb is to apply doses of medications used for herpes simplex keratitis in herpes zoster ophthalmicus",
+            "Postherpetic neuralgia happens in all cases of herpes zoster ophthalmicus",
+            "Steroids should never be applied in the treatment of herpes zoster ophthalmicus"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 5,
+        text: "Which of the following problem can diminish corneal sensations?",
+        options: [
+            "Herpes simplex keratitis",
+            "Conjunctivitis",
+            "Fungal infections",
+            "Marginal keratitis"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 6,
+        text: "Which of the following is most likely associated with formation of pseudomembrane of the palpebral conjunctiva?",
+        options: [
+            "Epidemic keratoconjunctivitis",
+            "Staphylococcal blepharokeratoconjunctivitis",
+            "Vernal keratoconjunctivitis",
+            "Giant papillary conjunctivitis"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 7,
+        text: "A high school teacher reports she woke up this morning with “pink eye”. There is mild irritation associated with it. This is her first occurrence. Anterior chamber is deep and quiet. Slit lamp finding is shown. What is the most likely diagnosis for her chief complaint?",
+        image: "image1.png",
+        options: [
+            "Allergic conjunctivitis",
+            "Viral conjunctivitis",
+            "Episcleritis",
+            "Scleritis"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 8,
+        text: "Which ophthalmic test would be best for determining visual effect of profound dermatochalasis?",
+        options: [
+            "Applanation tonometry",
+            "Perimetry",
+            "Slit-lamp biomicroscopy",
+            "Funduscopy"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 9,
+        text: "A 78-year-old man attends with persistent watery eyes. He has had surgery for the same problem previously, but it has recurred. The appearance is shown. What is the cause of his watery eyes?",
+        image: "image2.png",
+        options: [
+            "Nasolacrimal duct obstruction",
+            "Anterior blepharitis",
+            "Stye",
+            "Ectropion"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 10,
+        text: "The class of IOP-lowering medications that provides the most consistent diurnal control with once daily administration is:",
+        options: [
+            "beta-blockers",
+            "prostaglandin analogues",
+            "alpha-agonists",
+            "carbonic anhydrase inhibitors"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 11,
+        text: "Herpes zoster keratitis is most effectively managed with:",
+        options: [
+            "topical trifluridine",
+            "oral acyclovir",
+            "topical prednisolone",
+            "oral analgesics"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 12,
+        text: "A patient with psoriatic arthritis presents with anterior uveitis and moderately elevated IOP of 30 mmHg. Treatment should include all of the following except:",
+        options: [
+            "prednisolone acetate 1% q2h",
+            "atropine 1% qd",
+            "timolol 0.5% bid",
+            "latanoprost 0.005% qd"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 13,
+        text: "Which of the following treatment regimens is wrong in managing trachoma?",
+        options: [
+            "A single dose of azithromycin (20 mg/kg up to 1 g)",
+            "Erythromycin 500 mg qid for 14 days",
+            "Doxycycline 100 mg bid for 10 days",
+            "Tetracycline 250 mg for 4 weeks in children"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 14,
+        text: "An Indian girl has had worsening 'pink eye' for three months with sticky discharge, especially in the morning, and tender preauricular lymph nodes. Slit-lamp findings are similar in both eyes. What is the most likely diagnosis?",
+        options: [
+            "Viral conjunctivitis",
+            "Bacterial conjunctivitis",
+            "Inclusion conjunctivitis",
+            "Trachoma"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 15,
+        text: "A 65-year-old patient complains of ocular burning and irritation, especially in the morning. Examination shows prominent sheath-like collarettes at the base of the cilia. What is the most likely diagnosis?",
+        options: [
+            "Demodex folliculorum infestation",
+            "Ulcerative blepharitis",
+            "Seborrheic blepharitis",
+            "Meibomian gland dysfunction"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 16,
+        text: "Which systemic disease is classically associated with phlyctenular conjunctivitis?",
+        options: [
+            "Tuberculosis",
+            "Behçet's disease",
+            "Human immunodeficiency virus (HIV)",
+            "Rosacea"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 17,
+        text: "Dellen are frequently found in the _____ cornea and are associated with _____.",
+        options: [
+            "central, infection",
+            "peripheral, soft contact lens wear",
+            "central, dystrophy",
+            "peripheral, adjacent raised mass"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 18,
+        text: "A 23-year-old male attends with an eyelid lump. It is mildly painful and appears to be associated with an abscess at lash follicles. What is the most likely diagnosis?",
+        options: [
+            "Chalazion",
+            "Internal hordeolum",
+            "Stye (external hordeolum)",
+            "Basal cell carcinoma"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 19,
+        text: "In the treatment of herpetic keratitis, 3% acyclovir ointment should be administered:",
+        options: [
+            "once daily",
+            "three times daily",
+            "four times daily",
+            "five times daily"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 20,
+        text: "What is the most common isolate pathogen in acute bacterial conjunctivitis in children?",
+        options: [
+            "Staphylococcus aureus",
+            "Serratia marcescens",
+            "Streptococcus pneumoniae",
+            "Moraxella catarrhalis"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 21,
+        text: "A young child with fever and sore throat develops lacrimation. Follicles are found in the lower palpebral conjunctiva with tender preauricular lymph nodes. What is the most likely diagnosis?",
+        options: [
+            "Trachoma",
+            "Staphylococcal conjunctivitis",
+            "Adenoviral conjunctivitis",
+            "Phlyctenular conjunctivitis"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 22,
+        text: "Orbital blowout fractures typically affect the _____ of the orbit and result in an apparent _____.",
+        options: [
+            "roof, enophthalmos",
+            "floor, enophthalmos",
+            "floor, exophthalmos",
+            "medial wall, exophthalmos"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 23,
+        text: "Which bacteria can attack normal corneal epithelium?",
+        options: [
+            "Staphylococcus epidermidis",
+            "Moraxella lacunata",
+            "Staphylococcus aureus",
+            "Neisseria gonorrhoeae"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 24,
+        text: "For a newly diagnosed patient with primary open-angle glaucoma (POAG), what should be the follow-up interval for the first visit after pharmacotherapy has been initiated?",
+        options: [
+            "3 to 5 days",
+            "1 to 2 weeks",
+            "3 to 6 weeks",
+            "2 to 3 months"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 25,
+        text: "A 27-year-old man presents with an acutely painful, red right eye with photophobia and anterior chamber cells but no vitritis or retinitis. How should this patient be treated?",
+        options: [
+            "Topical hydrocortisone 1% and cyclopentolate",
+            "Topical fluorometholone 0.1% and cyclopentolate",
+            "Topical prednisolone acetate 1% and cyclopentolate",
+            "Topical loteprednol 0.5% and cyclopentolate"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 26,
+        text: "Which of the following is most likely to cause neovascular glaucoma?",
+        options: [
+            "Central retinal artery occlusion",
+            "Branch retinal artery occlusion",
+            "Central retinal vein occlusion",
+            "Branch retinal vein occlusion"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 27,
+        text: "A 72-year-old woman attends with a lump near the lower canthus in the left eye for a few months. The appearance is shown. What is the most likely diagnosis?",
+        image: "image3.png",
+        options: [
+            "Kaposi's sarcoma",
+            "Squamous cell carcinoma",
+            "Basal cell carcinoma",
+            "Sebaceous cyst"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 28,
+        text: "A 45-year-old man complains of sore, gritty eyes that have not responded well to over-the-counter artificial tears. His cheeks are reddened with thin, spidery cutaneous vessels. What should be prescribed to help his symptoms?",
+        options: [
+            "Chloramphenicol ointment",
+            "Topical sodium cromoglycate",
+            "Emedastine difumarate",
+            "Oral tetracyclines"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 29,
+        text: "Which type of corneal infection is characterized by ring infiltrates?",
+        options: [
+            "Acanthamoeba",
+            "Pseudomonas",
+            "Staphylococcus",
+            "Candida albicans"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 30,
+        text: "Which of the following oral medications would be most appropriate for treating a child with dacryocystitis?",
+        options: [
+            "Tetracycline",
+            "Oral prednisone",
+            "Amoxicillin",
+            "Vancomycin"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 31,
+        text: "An effective oral medication for the treatment of neonatal inclusion conjunctivitis is:",
+        options: [
+            "tetracycline",
+            "erythromycin",
+            "acyclovir",
+            "bacitracin"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 32,
+        text: "Where are infiltrates most commonly located in staphylococcal hypersensitivity keratitis?",
+        options: [
+            "Central cornea",
+            "Superior limbal area",
+            "3 and 9 o'clock",
+            "Inferior limbal area"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 33,
+        text: "Which of the following antibiotics would be an appropriate treatment for Meibomian gland dysfunction?",
+        options: [
+            "Doxycycline",
+            "Amoxicillin–clavulanate",
+            "Dicloxacillin",
+            "Cephalexin"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 34,
+        text: "Which of the following is the earliest feature of anterior uveitis?",
+        options: [
+            "Rubeosis iridis",
+            "Hypopyon",
+            "Elevated intraocular pressure",
+            "Aqueous flare"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 35,
+        text: "Which of the following is not an appropriate management option for dacryocystitis?",
+        options: [
+            "Oral antibiotics",
+            "Warm compresses with massage",
+            "Topical antibiotics",
+            "Dilation and irrigation of the puncta and lacrimal system"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 36,
+        text: "A 44-year-old woman with rheumatoid arthritis attends with a painful, red eye. She describes the pain as deep and boring. There is a localized area of conjunctival redness which is slightly elevated from the globe. What is the most likely diagnosis?",
+        options: [
+            "Endophthalmitis",
+            "Pingueculitis",
+            "Nodular non-necrotizing anterior scleritis",
+            "Nodular episcleritis"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 37,
+        text: "A 77-year-old man attends with a painful left eye. With fluorescein staining, there is a corneal ulcer. A vesicular rash is noted at the tip of his nose. What is the most likely etiology of this corneal ulcer?",
+        options: [
+            "Herpes simplex virus",
+            "Pseudomonas",
+            "Neurotrophic ulcer",
+            "Varicella zoster virus"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 38,
+        text: "Which systemic drug is commonly associated with whorl (vortex) keratopathy?",
+        options: [
+            "Prednisone",
+            "Metformin",
+            "Amiodarone",
+            "Lisinopril"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 39,
+        text: "What kind of conjunctival reaction would be most expected to see in viral conjunctivitis?",
+        options: [
+            "Papillary conjunctivitis",
+            "Follicular conjunctivitis",
+            "Giant papillary conjunctivitis",
+            "Acute haemorrhagic conjunctivitis"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 40,
+        text: "Which of the following conditions can cause Tranta's spots?",
+        options: [
+            "Trachoma",
+            "Vernal keratoconjunctivitis",
+            "Corneal phlycten",
+            "Vitamin A deficiency"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 41,
+        text: "A 9-year-old boy is brought in with swollen and erythematous lids in his right eye after an upper respiratory tract infection. Which clinical finding would be of most concern?",
+        options: [
+            "Recent onset ocular motility defect",
+            "Eyelid edema",
+            "Malaise",
+            "Ocular allergy"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 42,
+        text: "A 23-year-old man presents with swollen and painful left eyelids. There is no ocular motility defect, RAPD, or visual disturbance. He is systemically well and has no history of atopy. Conjunctivae are not inflamed. The appearance is shown. What is the most likely diagnosis?",
+        image: "image4.png",
+        options: [
+            "Dacryoadenitis",
+            "Preseptal cellulitis",
+            "Eczema",
+            "Viral blepharoconjunctivitis"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 43,
+        text: "Which of the following would be a useful topical agent in the treatment of fungal keratitis?",
+        options: [
+            "Vidarabine",
+            "Natamycin",
+            "Erythromycin",
+            "Fluorometholone"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 44,
+        text: "A 34-year-old woman attends with painful, watery and itchy eyes. She has a history of asthma. On examination there is conjunctival injection, chemosis and a papillary tarsal reaction. What is the most appropriate first line treatment to commence?",
+        options: [
+            "Chloramphenicol ointment",
+            "Olopatadine plus artificial tears",
+            "Topical prednisolone eye drops",
+            "Topical sodium cromoglycate alone"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 45,
+        text: "Which of the following would be the most appropriate treatment for a phlyctenule?",
+        options: [
+            "Moxifloxacin 0.5% (Vigamox) QID",
+            "Gatifloxacin 0.3% (Zymar) QID",
+            "Tobramycin QID",
+            "Tobramycin 0.3% + dexamethasone 0.1% (Tobradex) QID"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 46,
+        text: "Hutchinson’s sign indicates which nerve branch is involved in a zoster infection?",
+        options: [
+            "Facial nerve",
+            "Nasociliary branch of the trigeminal nerve",
+            "Frontal branch of the trigeminal nerve",
+            "Lacrimal branch of the trigeminal nerve"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 47,
+        text: "A young boy has recurrent bilateral conjunctivitis with burning, itching, and lacrimation, and large flat-topped cobblestone papillae in the superior palpebral conjunctiva. What is the most likely diagnosis?",
+        options: [
+            "Vernal keratoconjunctivitis",
+            "Atopic keratoconjunctivitis",
+            "Seasonal allergic conjunctivitis",
+            "Giant papillary conjunctivitis from contact lenses"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 48,
+        text: "A 45-year-old woman with sarcoidosis attends due to an acutely painful, red right eye. On examination, there are clumps on the corneal endothelium in the affected eye. What are these deposits called?",
+        options: [
+            "Fine non-granulomatous keratic precipitates",
+            "Mutton-fat keratic precipitates",
+            "Punctate epithelial erosions",
+            "Endothelial guttata"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 49,
+        text: "Which of the following is wrong regarding phacolytic glaucoma?",
+        options: [
+            "It is also called lens protein glaucoma.",
+            "It is an angle-closure type glaucoma.",
+            "It occurs in association with a hypermature cataract.",
+            "Trabecular obstruction is caused by high molecular weight lens protein."
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 50,
+        text: "A molluscum contagiosum lesion of the eyelid is the result of:",
+        options: [
+            "viral infection",
+            "bacterial infection",
+            "fungal infection",
+            "parasitic infection"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 51,
+        text: "A 34-year-old man with trisomy 21 attends the clinic. He has been struggling with his vision and his prescription has been rapidly changing. What is the most likely cause of his visual complaints?",
+        options: [
+            "Axial elongation",
+            "Keratoconus",
+            "Diabetes",
+            "Early onset cognitive impairment"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 52,
+        text: "A 68-year-old woman with a history of heart disease treated for high blood pressure has not achieved target IOP with latanoprost (Xalatan). Which of the following regimens is the best addition?",
+        options: [
+            "Azarga",
+            "Combigan",
+            "Simbrinza",
+            "Cosopt"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 53,
+        text: "A 56-year-old man is diagnosed with POAG. He has a history of allergy to alpha-agonists and asthma, and his mother had Fuchs endothelial dystrophy. Which pressure-lowering medication would be most appropriate to commence?",
+        options: [
+            "Dorzolamide",
+            "Timolol",
+            "Brimonidine",
+            "Latanoprost"
+        ],
+        correctIndex: 3
+    },
+    {
+        id: 54,
+        text: "In addition to treating the underlying etiology of corneal ulcer, which eye drop would be most helpful in reducing pain in patients with corneal ulcers due to various etiologies?",
+        options: [
+            "Prednisolone",
+            "Atropine",
+            "Ketorolac",
+            "Artificial tears"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 55,
+        text: "Which of the following is commonly associated with floppy eyelid syndrome?",
+        options: [
+            "Diabetes",
+            "Female gender",
+            "Obesity",
+            "Myasthenia gravis"
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 56,
+        text: "A 42-year-old man attends with a painful eye. There is hypopyon and anterior chamber cells, and he reports a sore mouth and sore joints. You notice several nodular erythematous sores on his shins. Which is the most likely underlying cause?",
+        options: [
+            "Reiter’s syndrome",
+            "Behçet’s disease",
+            "Psoriatic arthropathy",
+            "Sarcoidosis"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 57,
+        text: "Which systemic disease is commonly associated with superior limbal keratitis?",
+        options: [
+            "Hyperthyroidism",
+            "Rheumatoid arthritis",
+            "Inflammatory bowel disease",
+            "Systemic lupus erythematosus"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 58,
+        text: "Which type of lid lesion should be considered in a 45-year-old man with recurrent unilateral blepharitis and chalazion with associated madarosis?",
+        options: [
+            "Sebaceous gland carcinoma",
+            "Molluscum contagiosum",
+            "Basal cell carcinoma",
+            "Actinic keratosis"
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 59,
+        text: "Which of the following would not be appropriate for monotherapy of a small peripheral bacterial corneal ulcer?",
+        options: [
+            "Tobramycin 0.3%",
+            "Chloramphenicol 0.5%",
+            "Moxifloxacin 0.5%",
+            "Azithromycin 1.5%"
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 60,
+        text: "Which of the following topical eye drops is the least effective in reducing IOP in acute angle-closure glaucoma?",
+        options: [
+            "Topical alpha-agonist",
+            "Topical prostaglandin analogues",
+            "Topical beta-blockers",
+            "Topical miotic"
+        ],
+        correctIndex: 1
+    }
+];
+
+let score = 0;
+const totalQuestions = questions.length;
+document.getElementById("total").textContent = totalQuestions;
+
+function createQuestionCard(q, index) {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.dataset.qid = q.id;
+
+    const header = document.createElement("div");
+    header.className = "question-header";
+    header.textContent = "Question " + (index + 1);
+    card.appendChild(header);
+
+    const text = document.createElement("div");
+    text.className = "question-text";
+    text.textContent = q.text;
+    card.appendChild(text);
+
+    if (q.image) {
+        const img = document.createElement("img");
+        img.src = q.image; // ensure these files exist in the same folder
+        img.alt = "Question " + (index + 1) + " illustration";
+        img.className = "question-image";
+        card.appendChild(img);
+    }
+
+    const optionsDiv = document.createElement("div");
+    optionsDiv.className = "options";
+
+    const letters = ["A", "B", "C", "D"];
+    q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.qid = q.id;
+        btn.dataset.index = i;
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "label";
+        labelSpan.textContent = letters[i] + ")";
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = opt;
+
+        btn.appendChild(labelSpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", onOptionClick);
+        optionsDiv.appendChild(btn);
+    });
+
+    card.appendChild(optionsDiv);
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.id = "feedback-" + q.id;
+    card.appendChild(feedback);
+
+    return card;
+}
+
+function onOptionClick(e) {
+    const btn = e.currentTarget;
+    const qid = parseInt(btn.dataset.qid, 10);
+    const index = parseInt(btn.dataset.index, 10);
+    const question = questions.find(q => q.id === qid);
+    const card = btn.closest(".question-card");
+    const feedback = card.querySelector(".feedback");
+
+    if (card.dataset.answered === "true") return;
+
+    if (index === question.correctIndex) {
+        feedback.textContent = "Correct!";
+        feedback.classList.remove("incorrect");
+        feedback.classList.add("correct");
+
+        const optionButtons = card.querySelectorAll(".option-btn");
+        optionButtons.forEach(b => {
+            b.classList.add("disabled");
+            b.disabled = true;
+        });
+        btn.classList.add("correct");
+
+        card.dataset.answered = "true";
+        score++;
+        document.getElementById("score").textContent = score;
+    } else {
+        feedback.textContent = "Incorrect, try again!";
+        feedback.classList.remove("correct");
+        feedback.classList.add("incorrect");
+
+        btn.classList.add("incorrect");
+        setTimeout(() => {
+            btn.classList.remove("incorrect");
+        }, 600);
+    }
+}
+
+const quizDiv = document.getElementById("quiz");
+questions.forEach((q, i) => {
+    const card = createQuestionCard(q, i);
+    quizDiv.appendChild(card);
+});
+</script>
+</body>
+</html>
